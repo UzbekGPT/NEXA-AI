@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="NEXA AI — aqlli shaxsiy yordamchingiz.">
+  <title>NEXA AI — Smart Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <span>NEXA <b>AI</b></span>
+    </div>
+
+    <button class="new-chat" id="newChat">
+      <span>＋</span> Yangi suhbat
+    </button>
+
+    <div class="history-title">SO‘NGGI SUHBATLAR</div>
+    <div class="history" id="history"></div>
+
+    <div class="sidebar-bottom">
+      <div class="profile-icon">N</div>
+      <div>
+        <strong>NEXA AI</strong>
+        <small>Personal Assistant</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">☰</button>
+
+      <div class="model">
+        <span class="online-dot"></span>
+        NEXA AI
+        <span class="model-subtitle">· AI Assistant</span>
+      </div>
+
+      <button class="clear-btn" id="clearChat">Tozalash</button>
+    </header>
+
+    <section class="chat-area" id="chatArea">
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo">N</div>
+        <h1>Salom, men <span>NEXA AI</span></h1>
+        <p>Sizning aqlli shaxsiy yordamchingiz. Bugun sizga qanday yordam bera olaman?</p>
+
+        <div class="suggestions">
+          <button class="suggestion">💻 Dasturlashni o‘rgat</button>
+          <button class="suggestion">📚 Darslarimga yordam ber</button>
+          <button class="suggestion">💡 Menga loyiha g‘oyasi ber</button>
+        </div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+    </section>
+
+    <footer class="input-area">
+      <div class="image-preview" id="imagePreview" hidden>
+        <img id="previewImage" alt="Tanlangan rasm">
+        <button type="button" id="removeImage" aria-label="Rasmni olib tashlash">×</button>
+      </div>
+
+      <form id="chatForm">
+        <div class="input-tools">
+          <button type="button" class="tool-btn" id="uploadBtn" title="Rasm yuklash">＋</button>
+        </div>
+
+        <textarea
+          id="userInput"
+          placeholder="NEXA AI ga xabar yozing..."
+          rows="1"
+          aria-label="Xabar yozish"
+        ></textarea>
+
+        <button type="button" class="tool-btn microphone-btn" id="micBtn" title="Ovoz orqali yozish">🎤</button>
+        <button type="submit" id="sendBtn" title="Yuborish" aria-label="Xabarni yuborish">↑</button>
+      </form>
+
+      <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden>
+
+      <p class="disclaimer">
+        NEXA AI xato javob berishi mumkin. Muhim ma’lumotlarni tekshiring.
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
