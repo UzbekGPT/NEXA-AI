@@ -10,7 +10,6 @@ import { generateAIResponse } from "./ai.js";
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 4000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -47,7 +46,7 @@ app.post("/api/chat", async (req, res) => {
 
     if (!process.env.GEMINI_API_KEY) {
       return res.status(500).json({
-        error: "API key topilmadi. .env faylini tekshiring."
+        error: "API key topilmadi."
       });
     }
 
@@ -56,7 +55,6 @@ app.post("/api/chat", async (req, res) => {
     res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("Connection", "keep-alive");
-    res.flushHeaders();
 
     for await (const chunk of stream) {
       const text = chunk.text || "";
@@ -86,11 +84,12 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log("--------------------------------");
-  console.log("           NEXA AI");
-  console.log("--------------------------------");
-  console.log(`Server port: ${PORT}`);
-  console.log(`API key: ${process.env.GEMINI_API_KEY ? "OK" : "TOPILMADI"}`);
-  console.log("--------------------------------");
-});
+if (process.env.VERCEL !== "1") {
+  const PORT = process.env.PORT || 4000;
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`NEXA AI server: ${PORT}`);
+  });
+}
+
+export default app;
