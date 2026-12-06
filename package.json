@@ -1,3 +1,4 @@
+
 {
   "name": "nexa-ai",
   "version": "1.0.0",
@@ -5,19 +6,12 @@
   "type": "module",
   "scripts": {
     "start": "node server/server.js",
-    "dev": "node --watch server/server.js",
-    "android:add": "cap add android",
-    "android:sync": "cap sync android"
+    "dev": "node --watch server/server.js"
   },
   "dependencies": {
-    "@capacitor/android": "^9.1.0",
-    "@capacitor/core": "^9.1.0",
     "@google/genai": "^3.7.0",
-    "cors": "^2.8.6",
+    "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^5.1.0"
-  },
-  "devDependencies": {
-    "@capacitor/cli": "^9.1.0"
   }
 }
